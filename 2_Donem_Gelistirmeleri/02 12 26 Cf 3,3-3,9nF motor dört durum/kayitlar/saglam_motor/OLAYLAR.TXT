@@ -1,0 +1,14 @@
+[0 s] ACILIS, reset sebebi: GUC_ACILDI(POR) BESLEME_DUSTU(BOR) NRST_PINI 
+[0 s] ACILIS, reset sebebi: GUC_ACILDI(POR) BESLEME_DUSTU(BOR) NRST_PINI 
+[7 s] kayit basladi: PIEZO001.BIN
+[17 s] kayit butonla durduruldu, kayip blok: yok
+[19 s] kayit basladi: PIEZO002.BIN
+[32 s] kayit butonla durduruldu, kayip blok: yok
+[43 s] kayit basladi: PIEZO003.BIN
+[58 s] kayit butonla durduruldu, kayip blok: yok
+[59 s] kayit basladi: PIEZO004.BIN
+[67 s] kayit butonla durduruldu, kayip blok: yok
+[75 s] kayit basladi: PIEZO005.BIN
+[86 s] kayit butonla durduruldu, kayip blok: yok
+[89 s] kayit basladi: PIEZO006.BIN
+[102 s] kayit butonla durduruldu, kayip blok: yok
