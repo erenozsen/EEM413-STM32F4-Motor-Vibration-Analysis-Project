@@ -4,7 +4,7 @@ Asenkron motorlarda titreşim analizi ve arıza teşhisi için kaydedici. Üç p
 
 EEM 413 bitirme projesi, Eskişehir Teknik Üniversitesi. Hazırlayan: Eren Özşen. Danışman: Emin Germen.
 
-**Durum (26.11.2026):** Kaydedici çalışıyor; SD yazma çatırtısı SPI kapısıyla giderildi. Kazanç düşürüldü (Cf 470 pF → 2 nF) ve ilk motor verisi alındı: sağlam motor ve rulman arızalı motor, yüksüz / yarım yük / tam yükte, kırpılmadan kaydedildi. Arızalı motorda 9 bilyeli rulmanın iç bilezik arıza frekansı (5,40 × dönüş frekansı) üç yükte de görüldü. Sıradaki adım, Cf ~3 nF ile ölçümlerin tekrarı.
+**Durum (02.12.2026):** Kaydedici çalışıyor; SD yazma çatırtısı SPI kapısıyla giderildi. Kazanç iki adımda düşürüldü (Cf 470 pF → 2 nF → 3,3–3,9 nF) ve motorlar kırpılmadan kaydedildi. 02.12'de sağlam motor ve üç arızalı motor (rulman, kırık rotor çubuğu, rotor eksantrikliği) aynı düzenekle ölçüldü: rulman arızası açıkça (iç bilezik frekansı 5,40 × dönüş frekansı), eksantriklik rotor oluk harmoniğiyle (36 × 1× ve ±1×), kırık çubuk daha zayıf ama tekrarlanabilir bir işaretle (18 × 1×) ayrıştı. Açık sorun: Y kanalında aralıklı temas.
 
 ## Klasör düzeni
 
@@ -17,6 +17,7 @@ Her güncelleme kendi tarihli klasöründe; her klasörde o günü anlatan bir R
 | [18 11 26 montaj karşılaştırması/](<18 11 26 montaj karşılaştırması/>) | Hoparlörde eski stil, mıknatıslı ve çift taraflı bantlı montajın karşılaştırması, 100–2500 Hz frekans tepkisi |
 | [26 11 26 Cf 2nF hoparlör testi/](<26 11 26 Cf 2nF hoparlör testi/>) | Kazanç düşürüldü (Cf 2 nF), butonla başlayan ve günlük tutan firmware, hoparlörde ses kısma serisi. **Güncel firmware zip'i burada.** |
 | [26 11 26 Cf 2nF motor sağlam ve rulman arızalı/](<26 11 26 Cf 2nF motor sağlam ve rulman arızalı/>) | İlk motor veri seti: sağlam ve rulman arızalı motor, üç yük durumu, spektrum ve zarf analizi |
+| [02 12 26 Cf 3,3-3,9nF motor dört durum/](<02 12 26 Cf 3,3-3,9nF motor dört durum/>) | Cf ~3,5 nF ile sağlam, rulman arızalı, kırık rotor çubuğu ve rotor eksantrikliği; iki tur, tahta vuruşu, dört durumun ayrışması |
 | [AFE_DEGISIKLIKLERI.md](AFE_DEGISIKLIKLERI.md) | Analog ön kattaki bütün değişiklikler ve güncel devre |
 
 ## Sistem
@@ -45,6 +46,7 @@ Piezo X/Y/Z → yük yükselteci → ADC1 (PA3, PA1, PA2) → DMA ping-pong tamp
 | 18.11 | Montaj karşılaştırması | Mıknatıs eski stile göre −14…−31 dB, rezonans yok; bant <600 Hz'te −3…−10 dB |
 | 25.11 | İlk motor denemesi (Cf 470 pF) | Sinyal ADC sınırlarına dayandı; kart motor çalışırken resetlendi |
 | 26.11 | Cf 2 nF (−12,6 dB), firmware: butonla başlatma + günlük + hata kodları | Motorda kırpılma yok; sağlam ve rulman arızalı motor net ayrıldı |
+| 02.12 | Cf 3,3–3,9 nF (−17 dB), filtre yine film; dört motor durumu | Rulman açık, kırık çubuk zayıf ama tekrarlanabilir (18×1×), eksantriklik 36×1× ve ±1× yan bantlarıyla ayrıştı; dört durum bant enerjileriyle %100 ayrıştı |
 
 ## Açık sorunlar
 

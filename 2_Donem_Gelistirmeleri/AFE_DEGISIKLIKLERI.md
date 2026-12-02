@@ -1,19 +1,19 @@
 # Analog Ön Kat (AFE) Değişiklikleri
 
-Son güncelleme: 26.11.2026. Devre breadboard üzerindedir.
+Son güncelleme: 02.12.2026. Devre breadboard üzerindedir.
 
-## Güncel devre (her kanal aynı)
+## Güncel devre (01.12.2026'dan beri; Cf kanala göre farklı)
 
 ```
                      Rf 8 MΩ
                  ┌───/\/\/\───┐
-                 │  Cf 2 nF   │   (2 × 1 nF film paralel)
+                 │  Cf        │   X 3,46 nF / Y 3,27 nF / Z 3,88 nF (tek film kapasitör)
                  ├─────||─────┤
                  │            │
 Piezo sıcak uç ──┤ −          │
                  │   TL074CN  ├── 22 kΩ ──┬── ADC (PA3 / PA1 / PA2)
 Bias 1,47 V ─────┤ +                      │
-                                1 nF film ∥ 2,2 nF seramik
+                                    2 × 1 nF film (2 nF)
 Piezo soğuk uç ── analog GND              │
                                          GND
 
@@ -22,10 +22,16 @@ Piezo soğuk uç ── analog GND              │
                                   └── 100 nF ∥ 100 µF ── GND
 ```
 
-- **Kazanç:** orta bantta ≈ Cp/Cf ≈ 9,4. Ölçülen Cp ≈ 18,8 nF (blendajlı kablo dahil), Cf = 2 nF. 470 pF'a göre ×0,235 (−12,6 dB).
-- **Alt köşe frekansı:** f = 1/(2π·Rf·Cf) ≈ 10 Hz (470 pF'ta 42 Hz idi). Rf kazancı değiştirmez, yalnız bu köşeyi belirler.
-- **Üst köşe frekansı:** 22 kΩ ve ~2,6 nF ile yaklaşık 2,8 kHz (örtüşme önleme; 2 nF film ile 3,6 kHz idi). 2,2 nF seramiğin ölçülen değeri ~1,5–1,7 nF ve sıcaklıkla kayıyor; bu yüzden yalnız filtrede, Cf'de değil.
-- **Planlanan (01.12.2026):** Cf ~3 nF (üçüncü bir 1 nF film ya da tek 3,3 nF film). 470 pF'a göre −16 dB, alt köşe ~6,6 Hz.
+- **Cf (01.12.2026):** üç kanalda tek film kapasitör (mavi kutu, MKT). Kanallar arasında ~%15 kazanç farkı var; analizde Cf değerleriyle düzeltilebilir.
+
+  | Kanal | Pin | ADC jumper | Kapasitör | Ölçülen Cf | Kazanç ≈ Cp/Cf | 470 pF'a göre | Alt köşe 1/(2π·Rf·Cf) |
+  |---|---|---|---|---|---|---|---|
+  | X | PA3 | gri | 3n3K63 | 3,46 nF | ~5,4 | −17,3 dB | ~5,8 Hz |
+  | Y | PA1 | beyaz | 3n3K63 | 3,27 nF | ~5,7 | −16,8 dB | ~6,1 Hz |
+  | Z | PA2 | sarı | 3n9H63 | 3,88 nF | ~4,8 | −18,3 dB | ~5,1 Hz |
+
+  Ölçülen Cp ≈ 18,8 nF (blendajlı kablo dahil). Rf kazancı değiştirmez, yalnız alt köşeyi belirler (470 pF'ta 42 Hz idi).
+- **Üst köşe frekansı:** 22 kΩ ve 2 × 1 nF film ile yaklaşık 3,6 kHz (örtüşme önleme). 26.11–01.12 arasında filtrede 1 nF film + 2,2 nF seramik vardı (~2,8 kHz); seramiğin değeri ~1,5–1,7 nF ölçülüyor ve sıcaklıkla kayıyordu, 01.12'de çıkarılıp yerine film kondu.
 - **Op-amp beslemesi:** 9 V pil, ölçülen 9,49 V. 4. bacak pil +, 11. bacak GND.
 
 ## Değişiklikler
@@ -43,8 +49,10 @@ Piezo soğuk uç ── analog GND              │
 | Breadboard'daki giriş telleri | 15–20 cm açık tel | 2–3 cm; üç blendaj tek GND noktasında | Blendajsız kalan sıcak ucu kısaltmak | 16.11 |
 | Geri besleme kapasitörü Cf | 470 pF | 2 × 1 nF film = 2 nF | Motorda sinyal ADC sınırlarına dayanıyordu (25.11); kazanç −12,6 dB | 26.11 |
 | Anti-alias filtre kapasitörü | 2 × 1 nF film | 1 nF film + 2,2 nF seramik | Filtreden çıkan filmler Cf'de kullanıldı; kesim ~3,6 → ~2,8 kHz | 26.11 |
+| Geri besleme kapasitörü Cf | 2 × 1 nF film = 2 nF | Tek film: X 3,46 / Y 3,27 / Z 3,88 nF | Danışmanın isteği (~3 nF); arızalı motorda Z sınıra değiyordu; 2 nF'a göre −4,3…−5,8 dB, en büyük Cf en çok kırpılan Z'de | 01.12 |
+| Anti-alias filtre kapasitörü | 1 nF film + 2,2 nF seramik | 2 × 1 nF film (seramikler çıkarıldı) | Seramiğin değeri kayıyordu; Cf'den boşa çıkan filmler kullanıldı; kesim ~2,8 → ~3,6 kHz | 01.12 |
 
-**Cf denemeleri:** 1 nF'ta çıkış ~0,1 V ile küçük kaldı, 220 pF'a inildi, hoparlör sweep'inde kırpılmaması için 470 pF'ta karar kılındı. 18.10 kayıtlarının 220 pF ile mi 470 pF ile mi alındığı bilinmiyor. Motor titreşimi hoparlörden çok büyük çıkınca (25.11, yüklü motorda Y ve Z örneklerinin ~%5'i kırpık) 2 nF'a geçildi (26.11): sağlam ve arızalı motor kırpılmadan kaydedildi. Danışmanın isteğiyle ~3 nF'a geçilecek.
+**Cf denemeleri:** 1 nF'ta çıkış ~0,1 V ile küçük kaldı, 220 pF'a inildi, hoparlör sweep'inde kırpılmaması için 470 pF'ta karar kılındı. 18.10 kayıtlarının 220 pF ile mi 470 pF ile mi alındığı bilinmiyor. Motor titreşimi hoparlörden çok büyük çıkınca (25.11, yüklü motorda Y ve Z örneklerinin ~%5'i kırpık) 2 nF'a geçildi (26.11): sağlam ve arızalı motor kırpılmadan kaydedildi, yalnız arızalı motorda Z kayıt başına 2–86 örnek sınıra değdi. Danışmanın isteğiyle 01.12'de ~3,5 nF'a geçildi (4,7 nF'ın −20 dB'i fazla bulundu). 02.12'de dört motor durumu kırpılmadan kaydedildi (rulmanlı motorda X'te kayıt başına en çok 40 örnek).
 
 ## Bilerek yapılmayanlar
 
@@ -77,6 +85,7 @@ Sayılar ve grafikler için [03.11 klasörünün README'si](<03 11 26 ilk paket 
 | Tek örnekli çatırtı | Hiçbir AFE değişikliği çözmedi. Kaynağı SPI saat kenarlarıydı; firmware'deki SPI kapısıyla giderildi (16.11, [README](README.md)). |
 | ADC pinleri sağlam | X/Z kabloları çaprazlanınca sinyal ve darbe kablo zincirini izledi. |
 | Cf 2 nF (26.11) | Motorda kırpılma kalktı: sağlam motor tam yükte payın en fazla %45'i; arızalı motorda Z kayıt başına 2–86 örnek (≤ %0,1). Hoparlör ses tam açıkken 200–1500 Hz'te hâlâ kırpılıyor. Sessiz gürültü 5–8 LSB, 50 Hz < 1 LSB. |
+| Cf 3,3–3,9 nF, filtre 2 nF film (01.12) | 02.12'de dört motorda kırpılma pratikte yok (en kötü rulmanlı motorda X, kayıt başına ≤ 40 örnek). Kazanç düşüşü günler arası ölçülemedi: piezolar yeniden yapıştırılınca bant genlikleri 0,13–4,3 kat değişti, Cf etkisinden büyük. Y kanalında aralıklı temas (Y'nin orta noktası ~1660'a kayıyor, X'in kopyasını gösteriyor); kaynağı breadboard girişi ya da lehim, henüz düzeltilmedi. |
 
 ## Planlanan: MCP6004'e geçiş (yapılmadı)
 
