@@ -1,0 +1,27 @@
+﻿Kural tabanlı teşhis (tek gösterge/arıza, eşik z ≥ 3, sağlam referansı öbür turdan):
+Göstergeler: rulman → X zarf BPFI, kırık çubuk → X 18×, eksantrik → X 36×
+  referans = tüm yükler birlikte : doğruluk %64.7, arıza var/yok %65.4  (434 pencere)
+  referans = aynı yükteki sağlam : doğruluk %89.6, arıza var/yok %92.2  (434 pencere)
+
+Ayrıntı (referans = aynı yükteki sağlam):
+
+durum        yük       | z:       rulman  kırık çubuk    eksantrik | doğru  | en sık tahmin
+sağlam       yüksüz    |         -1.6         -0.2         -0.2 | % 68.6 | sağlam 24, rulman 11
+sağlam       yarım yük |         -0.0         -2.8         -0.1 | %100.0 | sağlam 37
+sağlam       tam yük   |          0.1          0.2          0.2 | % 79.5 | sağlam 31, eksantrik 3, rulman 3, kırık çubuk 2
+rulman       yüksüz    |          5.0         -1.4        -12.5 | % 81.1 | rulman 30, sağlam 7
+rulman       yarım yük |          7.2          0.3        -12.9 | %100.0 | rulman 32
+rulman       tam yük   |          7.0         -8.6         -3.1 | %100.0 | rulman 43
+kırık çubuk  yüksüz    |         -4.9          4.8        -18.8 | % 94.4 | kırık çubuk 34, sağlam 2
+kırık çubuk  yarım yük |          0.3         13.3        -17.5 | %100.0 | kırık çubuk 36
+kırık çubuk  tam yük   |          0.1         17.5         -2.0 | %100.0 | kırık çubuk 37
+eksantrik    yüksüz    |          0.7          4.3         10.9 | % 97.2 | eksantrik 35, kırık çubuk 1
+eksantrik    yarım yük |          6.0         -0.8         15.4 | %100.0 | eksantrik 33
+eksantrik    tam yük   |          4.1        -14.7          5.9 | % 51.5 | eksantrik 17, rulman 10, sağlam 6
+
+Göstergelerin ortalama değeri (dB; BPFI zarf ortalamasına, 18×/36× kanal RMS'ine göre):
+  sağlam       yüksüz:  -30.5  -38.8  -24.3 | yarım yük:  -36.0  -35.8  -25.5 | tam yük:  -37.0  -28.1  -28.4
+  rulman       yüksüz:  -20.9  -40.9  -36.2 | yarım yük:  -21.2  -37.0  -37.2 | tam yük:  -20.5  -36.3  -32.0
+  kırık çubuk  yüksüz:  -36.8  -30.7  -41.8 | yarım yük:  -35.4  -22.0  -41.6 | tam yük:  -36.8  -17.0  -30.9
+  eksantrik    yüksüz:  -28.1  -32.7  -14.1 | yarım yük:  -23.3  -40.2  -11.3 | tam yük:  -27.7  -36.7  -21.2
+

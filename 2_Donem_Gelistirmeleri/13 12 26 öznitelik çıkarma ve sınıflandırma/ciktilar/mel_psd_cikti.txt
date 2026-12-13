@@ -1,0 +1,62 @@
+﻿pencere: 434, kayıt: 49, sağlam pencere: 111
+
+=== ikili (sağlam / arızalı): dengeli doğruluk % (kayıt düzeyi doğru/49) ===
+öznitelik                    model               |    tur dışarıda     |    yük dışarıda    
+PSD 100 Hz bant              lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+PSD 100 Hz bant              rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+PSD şekil (kazançsız)        lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+PSD şekil (kazançsız)        rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+log-mel 40                   lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+log-mel 40                   rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC 13 (ort+std)            lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC 13 (ort+std)            rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC c0 hariç (kazançsız)    lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC c0 hariç (kazançsız)    rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+önceki: 10 bant              lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+önceki: 10 bant              rastgele orman      |   %100.0 (49/49)    |   % 98.5 (48/49)   
+önceki: fiziksel             lojistik regresyon  |   % 99.5 (49/49)    |   % 99.5 (49/49)   
+önceki: fiziksel             rastgele orman      |   %100.0 (49/49)    |   % 99.4 (49/49)   
+
+=== dört durum: dengeli doğruluk % (kayıt düzeyi doğru/49) ===
+öznitelik                    model               |    tur dışarıda     |    yük dışarıda    
+PSD 100 Hz bant              lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+PSD 100 Hz bant              rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+PSD şekil (kazançsız)        lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+PSD şekil (kazançsız)        rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+log-mel 40                   lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+log-mel 40                   rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC 13 (ort+std)            lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC 13 (ort+std)            rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC c0 hariç (kazançsız)    lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+MFCC c0 hariç (kazançsız)    rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+önceki: 10 bant              lojistik regresyon  |   %100.0 (49/49)    |   %100.0 (49/49)   
+önceki: 10 bant              rastgele orman      |   %100.0 (49/49)    |   %100.0 (49/49)   
+önceki: fiziksel             lojistik regresyon  |   % 99.8 (49/49)    |   % 99.8 (49/49)   
+önceki: fiziksel             rastgele orman      |   % 99.0 (49/49)    |   % 98.3 (48/49)   
+
+=== Görülmemiş arıza: sağlam + iki arızayla eğit (bir turun sağlamı), test = üçüncü arıza (iki tur) + sağlamın öbür turu ===
+    sonuç: üçüncü arızanın 'arızalı' bulunan pencere %'si / sağlam pencerelerin yanlış alarm %'si (lojistik regresyon)
+  PSD 100 Hz bant              rulman: %100 / %  0   kırık çubuk: % 96 / %  0   eksantrik: %100 / %  0
+  PSD şekil (kazançsız)        rulman: %100 / %  0   kırık çubuk: %100 / %  0   eksantrik: %100 / %  0
+  log-mel 40                   rulman: %100 / %  0   kırık çubuk: % 83 / %  0   eksantrik: %100 / %  0
+  MFCC 13 (ort+std)            rulman: %100 / %  0   kırık çubuk: %100 / %  0   eksantrik: %100 / %  0
+  MFCC c0 hariç (kazançsız)    rulman: %100 / %  0   kırık çubuk: %100 / %  0   eksantrik: %100 / %  0
+  önceki: 10 bant              rulman: %100 / %  0   kırık çubuk: %100 / %  0   eksantrik: %100 / %  0
+  önceki: fiziksel             rulman: %100 / %  1   kırık çubuk: %  1 / %  0   eksantrik: % 93 / %  1
+
+=== Yalnız sağlamla eğitilen anomali skoru (sağlamın bir turu referans, aynı yük; skor = özniteliklerin ortalama z²'si) ===
+    Eşik: referansın bir kaydıyla kur, öbür kaydını puanla (kayıt dışarıda) → bu puanların %99'u.
+    AUC (1 = mükemmel, 0,5 = şans) | arıza yakalama % | öbür tur sağlam yanlış alarm % | öbür tur sağlam skoru / eşik (medyan)
+  PSD 100 Hz bant              AUC 1.000 | yakalama %100.0 | yanlış alarm %100.0 |   10.3
+  PSD şekil (kazançsız)        AUC 1.000 | yakalama %100.0 | yanlış alarm %100.0 |    9.3
+  log-mel 40                   AUC 1.000 | yakalama %100.0 | yanlış alarm %100.0 |    9.1
+  MFCC 13 (ort+std)            AUC 1.000 | yakalama %100.0 | yanlış alarm %100.0 |    4.7
+  MFCC c0 hariç (kazançsız)    AUC 1.000 | yakalama %100.0 | yanlış alarm %100.0 |    5.2
+  önceki: 10 bant              AUC 1.000 | yakalama %100.0 | yanlış alarm %100.0 |    5.1
+  önceki: fiziksel             AUC 0.989 | yakalama %100.0 | yanlış alarm % 81.4 |    2.7
+
+=== Permütasyon testi (ikili, lojistik regresyon, tur dışarıda; etiketler kayıt düzeyinde ve tur içinde karıştırılır, 200 kez) ===
+  log-mel 40                   gerçek %100.0; karıştırılmış ort. %48.0, en yüksek %74.4 → p ≤ 0.005
+  MFCC c0 hariç (kazançsız)    gerçek %100.0; karıştırılmış ort. %50.9, en yüksek %75.6 → p ≤ 0.005
+  PSD 100 Hz bant              gerçek %100.0; karıştırılmış ort. %51.6, en yüksek %77.7 → p ≤ 0.005
+

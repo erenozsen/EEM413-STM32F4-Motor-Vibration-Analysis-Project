@@ -1,0 +1,60 @@
+﻿pencere sayısı: 434  (sağlam: 111, rulman: 112, kırık çubuk: 109, eksantrik: 102)
+
+Doğruluk: pencere düzeyi % (kayıt düzeyi çoğunluk oyu doğru/toplam)
+öznitelik model                |      tur dışarıda      |      yük dışarıda     
+bant      en yakın merkez      |     %100.0 (49/49)     |     %100.0 (49/49)    
+bant      lojistik regresyon   |     %100.0 (49/49)     |     %100.0 (49/49)    
+bant      rastgele orman       |     % 99.3 (49/49)     |     %100.0 (49/49)    
+bant      karar ağacı (d=3)    |     % 74.7 (37/49)     |     % 90.6 (45/49)    
+fiziksel  en yakın merkez      |     % 99.8 (49/49)     |     % 99.8 (49/49)    
+fiziksel  lojistik regresyon   |     % 99.8 (49/49)     |     % 99.8 (49/49)    
+fiziksel  rastgele orman       |     % 98.6 (49/49)     |     % 98.2 (48/49)    
+fiziksel  karar ağacı (d=3)    |     % 68.7 (33/49)     |     % 89.6 (44/49)    
+ikisi     en yakın merkez      |     %100.0 (49/49)     |     %100.0 (49/49)    
+ikisi     lojistik regresyon   |     %100.0 (49/49)     |     %100.0 (49/49)    
+ikisi     rastgele orman       |     %100.0 (49/49)     |     %100.0 (49/49)    
+ikisi     karar ağacı (d=3)    |     % 88.0 (43/49)     |     % 93.5 (46/49)    
+
+Permütasyon testi: durum etiketleri kayıt düzeyinde karıştırılıp aynı doğrulama 200 kez tekrarlandı.
+  bant     : gerçek %100.0; karıştırılmış ortalama %23.2, en yüksek %42.2 → p ≤ 0.005
+  fiziksel : gerçek %99.8; karıştırılmış ortalama %23.3, en yüksek %38.9 → p ≤ 0.005
+
+Karar ağacı (fiziksel öznitelikler, tüm veriyle eğitildi; kurallar):
+|--- X 2× <= -14.3
+|   |--- Z 1× <= -12.5
+|   |   |--- X 35×+37× <= -28.3
+|   |   |   |--- class: rulman
+|   |   |--- X 35×+37× >  -28.3
+|   |   |   |--- class: eksantrik
+|   |--- Z 1× >  -12.5
+|   |   |--- class: kırık çubuk
+|--- X 2× >  -14.3
+|   |--- class: sağlam
+
+Fiziksel özniteliklerin önemi (rastgele orman, tur dışarıda, doğruluk düşüşü):
+  X 2×             0.069
+  X 17×            0.033
+  Z 17×            0.029
+  Z 2×             0.026
+  X 36×            0.013
+  X 1×             0.012
+  X 35×+37×        0.004
+  Z 1×             0.002
+  Z zarf FTF       0.001
+  Z 35×+37×        0.001
+
+En önemli özniteliklerin durum × yük ortalaması:
+durum        yük               X 2×        X 17×        Z 17×         Z 2×        X 36×         X 1×    X 35×+37×         Z 1×
+sağlam       yüksüz           -10.1        -36.8        -31.1        -23.2        -24.3        -10.1        -24.9        -10.5
+sağlam       yarım yük         -9.8        -41.7        -39.9        -23.9        -25.5        -10.9        -33.1        -12.0
+sağlam       tam yük           -9.1        -34.0        -37.1        -25.2        -28.4        -11.7        -29.6        -13.4
+rulman       yüksüz           -33.0        -44.1        -51.5        -28.8        -36.2        -22.1        -33.5        -17.5
+rulman       yarım yük        -24.4        -45.3        -44.9        -26.0        -37.2        -22.3        -36.4        -14.2
+rulman       tam yük          -24.2        -39.9        -39.7        -27.5        -32.0        -23.9        -36.5        -16.2
+kırık çubuk  yüksüz           -17.9        -26.6        -24.5        -24.7        -41.8        -12.5        -38.6         -7.8
+kırık çubuk  yarım yük        -19.2        -28.4        -14.2        -21.4        -41.6        -14.0        -35.9         -7.5
+kırık çubuk  tam yük          -23.6        -16.5         -7.2        -23.9        -30.9        -15.9        -26.2        -10.4
+eksantrik    yüksüz           -26.5        -43.5        -31.9        -34.1        -14.1        -20.6        -20.6        -19.8
+eksantrik    yarım yük        -29.4        -45.2        -21.4        -38.6        -11.3        -24.5        -23.0        -19.5
+eksantrik    tam yük          -27.6        -47.0        -30.3        -40.9        -21.2        -26.7        -20.9        -19.9
+
