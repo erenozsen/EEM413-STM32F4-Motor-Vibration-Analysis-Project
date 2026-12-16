@@ -4,7 +4,7 @@ Asenkron motorlarda titreşim analizi ve arıza teşhisi için kaydedici. Üç p
 
 EEM 413 bitirme projesi, Eskişehir Teknik Üniversitesi. Hazırlayan: Eren Özşen. Danışman: Emin Germen.
 
-**Durum (13.12.2026):** Kaydedici çalışıyor; SD yazma çatırtısı SPI kapısıyla giderildi. Kazanç iki adımda düşürüldü (Cf 470 pF → 2 nF → 3,3–3,9 nF) ve motorlar kırpılmadan kaydedildi. 02.12'de sağlam motor ve üç arızalı motor (rulman, kırık rotor çubuğu, rotor eksantrikliği) aynı düzenekle ölçüldü: rulman arızası açıkça (iç bilezik frekansı 5,40 × dönüş frekansı), eksantriklik rotor oluk harmoniğiyle (36 × 1× ve ±1×), kırık çubuk daha zayıf ama tekrarlanabilir bir işaretle (18 × 1×) ayrıştı. 13.12'de mel spektral ve FFT güç yoğunluğu (PSD) öznitelikleriyle sağlam/arızalı sınıflandırma yapıldı: %100, ama her arızadan tek motor olduğu için bu "arıza tanınıyor" kanıtı değil; arızaya özgü frekanslarla kural tabanlı teşhis %90. Açık sorun: Y kanalında aralıklı temas.
+**Durum (16.12.2026):** Kaydedici çalışıyor; SD yazma çatırtısı SPI kapısıyla giderildi. Kazanç iki adımda düşürüldü (Cf 470 pF → 2 nF → 3,3–3,9 nF) ve motorlar kırpılmadan kaydedildi. 02.12'de sağlam motor ve üç arızalı motor (rulman, kırık rotor çubuğu, rotor eksantrikliği) aynı düzenekle ölçüldü: rulman arızası açıkça (iç bilezik frekansı 5,40 × dönüş frekansı), eksantriklik rotor oluk harmoniğiyle (36 × 1× ve ±1×), kırık çubuk daha zayıf ama tekrarlanabilir bir işaretle (18 × 1×) ayrıştı. 13.12'de mel spektral ve FFT güç yoğunluğu (PSD) öznitelikleriyle sağlam/arızalı sınıflandırma yapıldı: %100, ama her arızadan tek motor olduğu için bu "arıza tanınıyor" kanıtı değil; arızaya özgü frekanslarla kural tabanlı teşhis %90 (rulman için kanıt güçlü, kırık çubuk ve eksantrik için ön bulgu). 16.12'de Y ekseni incelendi: rulman en net Y'de ayrılıyor. Açık sorun: Y kanalında aralıklı temas; eksantrik motorun hiç geçerli Y kaydı yok.
 
 ## Klasör düzeni
 
@@ -18,7 +18,7 @@ Her güncelleme kendi tarihli klasöründe; her klasörde o günü anlatan bir R
 | [26 11 26 Cf 2nF hoparlör testi/](<26 11 26 Cf 2nF hoparlör testi/>) | Kazanç düşürüldü (Cf 2 nF), butonla başlayan ve günlük tutan firmware, hoparlörde ses kısma serisi. **Güncel firmware zip'i burada.** |
 | [26 11 26 Cf 2nF motor sağlam ve rulman arızalı/](<26 11 26 Cf 2nF motor sağlam ve rulman arızalı/>) | İlk motor veri seti: sağlam ve rulman arızalı motor, üç yük durumu, spektrum ve zarf analizi |
 | [02 12 26 Cf 3,3-3,9nF motor dört durum/](<02 12 26 Cf 3,3-3,9nF motor dört durum/>) | Cf ~3,5 nF ile sağlam, rulman arızalı, kırık rotor çubuğu ve rotor eksantrikliği; iki tur, tahta vuruşu, dört durumun ayrışması |
-| [13 12 26 öznitelik çıkarma ve sınıflandırma/](<13 12 26 öznitelik çıkarma ve sınıflandırma/>) | 02.12 verisinde mel (log-mel, MFCC) ve PSD öznitelikleri, sağlam/arızalı ve dört durum sınıflandırması, görülmemiş arıza ve yalnız sağlamla anomali testi, kural tabanlı teşhis, zarf bandı seçimi |
+| [13 12 26 öznitelik çıkarma ve sınıflandırma/](<13 12 26 öznitelik çıkarma ve sınıflandırma/>) | 02.12 verisinde mel (log-mel, MFCC) ve PSD öznitelikleri, sağlam/arızalı ve dört durum sınıflandırması, görülmemiş arıza ve yalnız sağlamla anomali testi, kural tabanlı teşhis, zarf bandı seçimi, Y ekseninin katkısı |
 | [AFE_DEGISIKLIKLERI.md](AFE_DEGISIKLIKLERI.md) | Analog ön kattaki bütün değişiklikler ve güncel devre |
 
 ## Sistem
@@ -49,6 +49,7 @@ Piezo X/Y/Z → yük yükselteci → ADC1 (PA3, PA1, PA2) → DMA ping-pong tamp
 | 26.11 | Cf 2 nF (−12,6 dB), firmware: butonla başlatma + günlük + hata kodları | Motorda kırpılma yok; sağlam ve rulman arızalı motor net ayrıldı |
 | 02.12 | Cf 3,3–3,9 nF (−17 dB), filtre yine film; dört motor durumu | Rulman açık, kırık çubuk zayıf ama tekrarlanabilir (18×1×), eksantriklik 36×1× ve ±1× yan bantlarıyla ayrıştı; dört durum bant enerjileriyle %100 ayrıştı |
 | 10.12 – 13.12 | Öznitelik çıkarma: PSD, log-mel, MFCC, fiziksel; kayıt düzeyinde gruplu doğrulama | Hepsi %100 (p ≤ 0,005); görülmemiş arıza da yakalanıyor, ama yalnız sağlamla eğitilen dedektör aynı sağlam motorun öbür turuna da alarm veriyor → tek sağlam motor sınırı. Kural tabanlı (BPFI, 18×, 36×) %89,6 |
+| 16.12 | Y ekseni analizi (Y'si geçerli 23 kayıt) | Rulman en net Y'de ayrılıyor; kırık çubukta Y katkı vermiyor, 18×'in yönü eksene bağlı; bozuk Y'ler kullanılamaz |
 
 ## Açık sorunlar
 
@@ -62,10 +63,10 @@ Piezo X/Y/Z → yük yükselteci → ADC1 (PA3, PA1, PA2) → DMA ping-pong tamp
 
 ## Sıradaki adımlar
 
-1. Y'nin geçerli olduğu kayıtlarla üç eksenli sağlam ↔ rulman ve sağlam ↔ kırık çubuk karşılaştırması
-2. Kırık çubuk için ince 1× ± Fp analizi
+1. Y bağlantısının kalıcı onarımı
+2. Eksantrik ve sağlam motorun üç eksende yeniden kaydı (mümkünse dört motor aynı gün)
 3. Sağlam referansını birden çok oturumdan kurmak (aynı motor, farklı gün, sensörler yeniden takılı); 26.11 kayıtlarıyla günler arası test
-4. MCP6004'e geçiş, daha iyi sensör yerleri, Y bağlantısının kalıcı düzeltilmesi
+4. MCP6004'e geçiş, daha iyi sensör yerleri
 
 ## Firmware'i kullanma
 
