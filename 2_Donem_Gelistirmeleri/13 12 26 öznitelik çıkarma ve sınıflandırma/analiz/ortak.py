@@ -22,7 +22,7 @@ DURUM = {
 RENK = {"sağlam": "#2ca02c", "rulman": "#d62728", "kırık çubuk": "#1f77b4", "eksantrik": "#9467bd"}
 YUK = {"yuksuz": "yüksüz", "yarimyuk": "yarım yük", "tamyuk": "tam yük"}
 ISARET = {"yüksüz": "o", "yarım yük": "s", "tam yük": "^"}
-EKSEN = {0: "X: fan kapağı, düşey", 1: "Y: etiket, yatay", 2: "Z: ön kapak, eksenel"}
+EKSEN = {0: "X: ön kapak, eksenel", 1: "Y: etiket, yatay", 2: "Z: fan kapağı, düşey"}
 
 # Rulman (9 bilye, d/D ~ 0,20) karakteristik frekanslari, 1x katlari
 RULMAN = {"BPFI": 5.41, "2×BSF": 4.76, "BPFO": 3.59, "FTF": 0.40}

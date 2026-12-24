@@ -2,6 +2,8 @@
 
 **Güncelleme (16.12.2026):** Y ekseni analizi eklendi (bölüm 6); kırık çubuk ve eksantrik göstergelerinin yorumu daha temkinli yazıldı.
 
+**Düzeltme (24.12.2026):** X ile Z'nin yeri önceki sürümde ters yazılmıştı; üç grafikteki (`mel_psd_profiller.png`, `y_analiz.png`, `zarf_bant_taramasi.png`) ve `analiz/ortak.py`'deki etiketler düzeltildi (X ön kapak, eksenel; Z fan kapağı, düşey). Sayılar değişmedi.
+
 02.12.2026 veri seti (`../02 12 26 Cf 3,3-3,9nF motor dört durum/`) üzerinde öznitelik çıkarma ve sınıflandırma:
 
 - **mel spektral** öznitelikler (log-mel, MFCC)
@@ -187,10 +189,12 @@ Yüksüzde X'te iki grup birbirine değiyor, Y'de arada ~10 dB boşluk var. Sın
 
 ## Sıradakiler
 
-1. Y bağlantısını kalıcı olarak onarmak.
-2. Eksantrik ve sağlam motoru üç eksende yeniden kaydetmek; mümkünse dört motoru aynı gün. Her motordan önce kısa kayıtla Y kontrolü (orta nokta ~1880, |X–Y korelasyonu| < 0,4).
-3. Sağlam referansını birden çok oturumdan kurmak: aynı motoru farklı günlerde ve sensörleri yeniden takarak ölçmek.
-4. Günler arası test: 26.11 kayıtlarını (Cf 2 nF, farklı montaj) 02.12 ile eğitilmiş modelle tahmin etmek.
+Yeniden kayıt yapılmayacak (karar, 23.12.2026); analiz eldeki veriyle tamamlanacak.
+
+1. Spektrogram grafikleri; 18× ve 36× işaretlerini her yükte ve iki turda kontrol etmek.
+2. Son teşhis sonuçları: X ve Z dört motorda, Y yalnız geçerli olduğu kayıtlarda.
+
+İleride yeni kayıt alınırsa: önce Y bağlantısı onarılmalı, her motordan önce kısa kayıtla Y kontrol edilmeli (orta nokta ~1880, |X–Y korelasyonu| < 0,4), sağlam referansı birden çok günden kurulmalı.
 
 ## Dosyalar
 

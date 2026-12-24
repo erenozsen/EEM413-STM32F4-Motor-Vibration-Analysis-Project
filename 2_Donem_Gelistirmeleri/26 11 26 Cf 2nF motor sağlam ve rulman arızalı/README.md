@@ -4,18 +4,20 @@
 
 ## Düzenek
 
-- **Motorlar:** CAMAK 3 fazlı asenkron, **inverterle 50 Hz'te** sürülüyor (2 kutuplu; yüksüz ~2970 rpm). Rulmanlar **9 bilyeli**. Motor1 fazla sesli, rulman ya da bilye arızalı.
+- **Motorlar:** GAMAK 3 fazlı asenkron, **inverterle 50 Hz'te** sürülüyor (2 kutuplu; yüksüz ~2970 rpm). Rulmanlar **9 bilyeli**. Motor1 fazla sesli, rulman ya da bilye arızalı.
 - **AFE:** TL074 (9 V pil), Cf = 2 × 1 nF film = 2 nF, Rf = 8 MΩ (alt köşe ~10 Hz), anti-alias ~2,8 kHz. 10 kHz/kanal, SPI kapısı açık.
 - **Firmware:** butonla başlatma, `OLAYLAR.TXT` günlüğü, hata kodlu kırmızı LED (bkz. `26 11 26 Cf 2nF hoparlör testi`).
 - **Discovery ve breadboard motordan ayrı masada**, kart powerbank'ten beslendi.
 
 | Kanal | Pin | Yöntem | Yer | Ölçtüğü yön |
 |---|---|---|---|---|
-| X | PA3 | çift taraflı bant | arka fan kapağının üstü (ince sac) | düşey |
+| X | PA3 | çift taraflı bant | ön (kaplin / yük tarafı) kapak | eksenel |
 | Y | PA1 | çift taraflı bant | gövde yanındaki etiket plakası | yatay |
-| Z | PA2 | mıknatıs | ön (kaplin tarafı) kapağın üstü | eksenel |
+| Z | PA2 | mıknatıs | arka fan kapağının üstü (ince sac) | düşey |
 
 Fotoğraflar: `fotograflar/`.
+
+**Düzeltme (24.12.2026):** X ile Z'nin yeri önceki sürümde ters yazılmıştı; tablo, grafik etiketleri ve bir fotoğrafın adı düzeltildi. Kayıtlar, kanal–pin eşleşmesi ve sayılar değişmedi.
 
 ## Kayıtlar (`kayitlar/`)
 
@@ -61,7 +63,7 @@ Birbirinden bağımsız üç frekans (BPFI, FTF, 2×BSF) aynı rulman geometrisi
 ## Sınırlar
 
 - İki farklı motor: gövde ve kaide farkı da genlikleri değiştirir (ör. Y'de 1× sağlamda 81–152, arızalıda 6–11 LSB; bu rulmanla açıklanamaz). Rulman sonucu bu yüzden genliklere değil, kesirli frekanslara dayanıyor.
-- Sensör yerleri ideal değil (fan kapağı ve etiket plakası ince parçalar, Z bir silindirin ucunda); iki motorda aynı olduğu için karşılaştırma geçerli.
+- Sensör yerleri ideal değil (fan kapağı ve etiket plakası ince parçalar, X bir silindirin ucunda); iki motorda aynı olduğu için karşılaştırma geçerli.
 - Arızalı motorda Y'nin seviyesi 5 kHz'e doğru yükseliyor: 5 kHz üstündeki içerik (rulman gürültüsü ya da inverter anahtarlaması) katlanıyor olabilir.
 - Sağlam motorun iki yüksüz kaydında Y farklı (1× 15 ve 119 LSB); piezo iki kayıt arasında oynamış olabilir.
 

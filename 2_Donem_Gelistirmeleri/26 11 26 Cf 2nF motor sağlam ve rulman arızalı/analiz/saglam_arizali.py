@@ -17,7 +17,7 @@ KOK = Path(__file__).resolve().parents[1]
 SAG, ARZ, OUT = (Path(a) for a in sys.argv[1:4]) if len(sys.argv) > 3 else \
     (KOK / "kayitlar" / "saglam_motor", KOK / "kayitlar" / "arizali_motor1", KOK / "grafikler")
 YUK = [("yüksüz", "yuksuz_"), ("yarım yük", "yarimyuk_"), ("tam yük", "tamyuk_")]
-EKSEN = ["X: fan kapağı, düşey", "Y: etiket, yatay", "Z: ön kapak, eksenel (mıknatıs)"]
+EKSEN = ["X: ön kapak, eksenel", "Y: etiket, yatay", "Z: fan kapağı, düşey (mıknatıs)"]
 RS, RA = "#2ca02c", "#d62728"
 NPS = 2 ** 15
 ZARF_BANT = (1000, 4500)

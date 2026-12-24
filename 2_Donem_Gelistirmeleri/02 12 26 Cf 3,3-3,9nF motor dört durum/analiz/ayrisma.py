@@ -43,7 +43,7 @@ for j, yuk in enumerate(YUK.values()):
             f = kayit[0][3]
             ax[i, j].semilogy(f, np.mean(A, axis=0)[:, kan], color=RENK[durum], lw=1.0, label=durum)
         ax[i, j].set_xlim(0, 5000); ax[i, j].set_ylim(0.05, 100); ax[i, j].grid(alpha=0.3, which="both")
-        if j == 0: ax[i, j].set_ylabel(f"{'X: fan kapağı' if kan == 0 else 'Z: ön kapak, eksenel'}\ngenlik (LSB)")
+        if j == 0: ax[i, j].set_ylabel(f"{'X: ön kapak, eksenel' if kan == 0 else 'Z: fan kapağı, düşey'}\ngenlik (LSB)")
     ax[0, j].set_title(yuk); ax[1, j].set_xlabel("frekans (Hz)")
 ax[0, 0].legend(loc="upper right")
 fig.suptitle("02.12.2026, Cf ~3,5 nF: dört motor durumunun spektrumları (her biri iki turun ortalaması; Y güvenilmez olduğu için yok)")

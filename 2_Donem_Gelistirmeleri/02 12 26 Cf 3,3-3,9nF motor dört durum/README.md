@@ -2,7 +2,7 @@
 
 Aynı gün, aynı düzenekle dört motor durumu ölçüldü: **sağlam**, **rulman arızalı** (motor1), **kırık rotor çubuğu** (motor2, 18 çubuğun 5'i kırık) ve **rotor eksantrikliği** (motor3). Her motorda yüksüz, yarım yük ve tam yük, her durumdan iki kayıt; her motor iki tur ölçüldü. İkinci turların sonunda motor yüksüz çalışırken tezgâha tahtayla üç yönde vuruldu.
 
-Arızalı motorların klemens kutusundaki laboratuvar etiketleri (`fotograflar/*_etiket_ve_Z.jpg`):
+Arızalı motorların klemens kutusundaki laboratuvar etiketleri (`fotograflar/*_etiket_ve_X.jpg`):
 
 | Bu klasördeki ad | Laboratuvar etiketi | Etikette yazan |
 |---|---|---|
@@ -14,7 +14,7 @@ Motor3'ün etiketi eksantrikliğin rulman arızasından kaynaklandığını söy
 
 ## Düzenek
 
-- **Motorlar:** CAMAK 3 fazlı asenkron, 2 kutuplu, inverterle 50 Hz. Rulmanlar 9 bilyeli.
+- **Motorlar:** GAMAK 3 fazlı asenkron, 2 kutuplu, inverterle 50 Hz. Rulmanlar 9 bilyeli.
 - **AFE (01.12'de değişti):** TL074, 9 V pil, Rf 8 MΩ. Anti-alias filtresi yeniden 2 × 1 nF film (~3,6 kHz).
 
   | Kanal | Pin | ADC jumper | Cf (film, ölçülen) | 26.11'e (2 nF) göre | 470 pF'a göre | Alt köşe |
@@ -23,7 +23,7 @@ Motor3'ün etiketi eksantrikliğin rulman arızasından kaynaklandığını söy
   | Y | PA1 | beyaz | 3,27 nF | −4,3 dB | −16,8 dB | ~6,1 Hz |
   | Z | PA2 | sarı | 3,88 nF | −5,8 dB | −18,3 dB | ~5,1 Hz |
 
-- **Montaj (26.11 ile aynı yerler):** X arka fan kapağının üstü (bant, düşey), Y gövde yanındaki etiket plakası (bant, yatay), Z ön kapak üstü (mıknatıs, eksenel). Fotoğraflar `26 11 26 Cf 2nF motor sağlam ve rulman arızalı/fotograflar/`.
+- **Montaj (26.11 ile aynı yerler):** X ön kapak, kaplin / yük tarafı (bant, eksenel), Y gövde yanındaki etiket plakası (bant, yatay), Z arka fan kapağının üstü (mıknatıs, düşey). **Düzeltme (24.12.2026):** X ile Z'nin yeri önceki sürümde ters yazılmıştı; metin, grafik etiketleri ve fotoğraf adları düzeltildi. Kayıtlar, kanal–pin eşleşmesi ve sayılar değişmedi. Fotoğraflar `26 11 26 Cf 2nF motor sağlam ve rulman arızalı/fotograflar/`.
 - **Firmware:** butonla başlatma, `OLAYLAR.TXT`, hata kodlu kırmızı LED. Bütün kayıtlar butonla başlayıp durdu, blok kaybı ve reset yok. Kart motordan ayrı masada, powerbank'ten beslendi.
 
 ## Kayıtlar (`kayitlar/`)
@@ -81,7 +81,7 @@ Sağlam ve rulmanlı motorda en çok uyarılan frekans ~332 Hz (tezgâh/motor re
 
 ## Fotoğraflar ve videolar
 
-**`fotograflar/`:** her arızalı motorun genel görünümü (`*_genel.jpg`; X fan kapağı üstünde, Y etiket plakasında) ve klemens kutusu etiketiyle Z'nin mıknatıslı montajı (`*_etiket_ve_Z.jpg`). Sağlam motorun montaj fotoğrafları `26 11 26 Cf 2nF motor sağlam ve rulman arızalı/fotograflar/`.
+**`fotograflar/`:** her arızalı motorun genel görünümü (`*_genel.jpg`; Z fan kapağı üstünde, Y etiket plakasında) ve klemens kutusu etiketiyle X'in ön kapaktaki bantlı montajı (`*_etiket_ve_X.jpg`). Sağlam motorun montaj fotoğrafları `26 11 26 Cf 2nF motor sağlam ve rulman arızalı/fotograflar/`.
 
 **`videolar/`:** telefon videoları, sesli. Tarayıcıda oynasın ve GitHub'ın 25 MB sınırına sığsın diye H.264 720p'ye dönüştürüldü (asıllar HEVC, 9–39 MB). Motor eşleşmesi çekim saatine göre yapıldı (fotoğraf saatleri: rulman 14:01, kırık çubuk 14:58, eksantrik 15:25).
 

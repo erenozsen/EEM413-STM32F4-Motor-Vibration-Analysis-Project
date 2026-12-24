@@ -13,7 +13,7 @@ FS = 10000
 K = (Path(__file__).resolve().parents[1] / "kayitlar")
 SAB, TEK = K / "arizali_motor1", K / "arizali_motor1_tekrar"
 OUT = TEK
-EKSEN = ["X: fan kapağı, düşey", "Y: etiket, yatay", "Z: ön kapak, eksenel"]
+EKSEN = ["X: ön kapak, eksenel", "Y: etiket, yatay", "Z: fan kapağı, düşey"]
 
 
 def oku(p):

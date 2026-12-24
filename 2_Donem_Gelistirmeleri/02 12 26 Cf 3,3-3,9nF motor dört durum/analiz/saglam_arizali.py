@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 FS = 10000
 SAG, ARZ, OUT = (Path(a) for a in sys.argv[1:4])
 YUK = [("yüksüz", "yuksuz_"), ("yarım yük", "yarimyuk_"), ("tam yük", "tamyuk_")]
-EKSEN = ["X: fan kapağı, düşey", "Y: etiket, yatay", "Z: ön kapak, eksenel (mıknatıs)"]
+EKSEN = ["X: ön kapak, eksenel", "Y: etiket, yatay", "Z: fan kapağı, düşey (mıknatıs)"]
 RS, RA = "#2ca02c", "#d62728"
 NPS = 2 ** 15
 ZARF_BANT = (1000, 4500)
@@ -120,7 +120,7 @@ for j, (ad, _) in enumerate(YUK):
     ax[0, j].set_title(ad)
     ax[2, j].set_xlabel("frekans (Hz)")
 ax[0, 0].legend(loc="upper right")
-fig.suptitle("Sağlam motor ve rulman/bilya arızalı motor (motor1): genlik spektrumu, 26.11.2026, Cf = 2 nF, aynı montaj")
+fig.suptitle("Sağlam motor ve rulman/bilya arızalı motor (motor1): genlik spektrumu, 02.12.2026, Cf ~3,5 nF, aynı montaj")
 fig.tight_layout(); fig.savefig(OUT / "saglam_arizali_spektrum.png", dpi=120); plt.close(fig)
 
 # ---------------- grafik 2: ham sinyal ----------------

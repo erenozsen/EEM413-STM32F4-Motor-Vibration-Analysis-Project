@@ -54,7 +54,7 @@ for k, e in enumerate("XYZ"):
     print(f"  {e}: " + ", ".join(f"{fj:.0f} (x{v:.1f})" for fj, v in sorted(sec)))
 
 fig, ax = plt.subplots(4, 1, figsize=(13, 11))
-renk = ["#1f77b4", "#d62728", "#2ca02c"]; ad = ["X: fan kapağı, düşey", "Y: etiket, yatay", "Z: ön kapak, eksenel (mıknatıs)"]
+renk = ["#1f77b4", "#d62728", "#2ca02c"]; ad = ["X: ön kapak, eksenel", "Y: etiket, yatay", "Z: fan kapağı, düşey (mıknatıs)"]
 for k in range(3):
     ax[0].plot(t, d[:, k], lw=0.3, color=renk[k], label=ad[k], alpha=0.8)
 for b, e in olay:
