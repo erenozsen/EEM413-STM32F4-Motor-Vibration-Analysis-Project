@@ -4,7 +4,7 @@ Asenkron motorlarda titreşim analizi ve arıza teşhisi için kaydedici. Üç p
 
 EEM 413 bitirme projesi, Eskişehir Teknik Üniversitesi. Hazırlayan: Eren Özşen. Danışman: Emin Germen.
 
-**Durum (16.12.2026):** Kaydedici çalışıyor; SD yazma çatırtısı SPI kapısıyla giderildi. Kazanç iki adımda düşürüldü (Cf 470 pF → 2 nF → 3,3–3,9 nF) ve motorlar kırpılmadan kaydedildi. 02.12'de sağlam motor ve üç arızalı motor (rulman, kırık rotor çubuğu, rotor eksantrikliği) aynı düzenekle ölçüldü: rulman arızası açıkça (iç bilezik frekansı 5,40 × dönüş frekansı), eksantriklik rotor oluk harmoniğiyle (36 × 1× ve ±1×), kırık çubuk daha zayıf ama tekrarlanabilir bir işaretle (18 × 1×) ayrıştı. 13.12'de mel spektral ve FFT güç yoğunluğu (PSD) öznitelikleriyle sağlam/arızalı sınıflandırma yapıldı: %100, ama her arızadan tek motor olduğu için bu "arıza tanınıyor" kanıtı değil; arızaya özgü frekanslarla kural tabanlı teşhis %90 (rulman için kanıt güçlü, kırık çubuk ve eksantrik için ön bulgu). 16.12'de Y ekseni incelendi: rulman en net Y'de ayrılıyor. Açık sorun: Y kanalında aralıklı temas; eksantrik motorun hiç geçerli Y kaydı yok.
+**Durum (23.12.2026):** Kaydedici çalışıyor; SD yazma çatırtısı SPI kapısıyla giderildi. Kazanç iki adımda düşürüldü (Cf 470 pF → 2 nF → 3,3–3,9 nF) ve motorlar kırpılmadan kaydedildi. 02.12'de sağlam motor ve üç arızalı motor (rulman, kırık rotor çubuğu, rotor eksantrikliği) aynı düzenekle ölçüldü: rulman arızası açıkça (iç bilezik frekansı 5,40 × dönüş frekansı), eksantriklik rotor oluk harmoniğiyle (36 × 1× ve ±1×), kırık çubuk daha zayıf ama tekrarlanabilir bir işaretle (18 × 1×) ayrıştı. 13.12'de mel spektral ve FFT güç yoğunluğu (PSD) öznitelikleriyle sağlam/arızalı sınıflandırma yapıldı: %100, ama her arızadan tek motor olduğu için bu "arıza tanınıyor" kanıtı değil; arızaya özgü frekanslarla kural tabanlı teşhis %90 (rulman için kanıt güçlü, kırık çubuk ve eksantrik için ön bulgu). 16.12'de Y ekseni incelendi: rulman en net Y'de ayrılıyor. Açık sorun: Y kanalında aralıklı temas; eksantrik motorun hiç geçerli Y kaydı yok. Yeniden kayıt yapılmayacak: analiz dört motorda X ve Z ile, Y yalnız geçerli olduğu kayıtlarda.
 
 ## Klasör düzeni
 
@@ -53,7 +53,7 @@ Piezo X/Y/Z → yük yükselteci → ADC1 (PA3, PA1, PA2) → DMA ping-pong tamp
 
 ## Açık sorunlar
 
-- **Sensör yerleri ideal değil.** Motorda X fan kapağında, Y etiket plakasında (ince parçalar), Z bir silindirin ucunda. Rulman yatağına yakın sert noktalara taşınması düşünülüyor.
+- **Sensör yerleri ideal değil.** Motorda Z fan kapağında, Y etiket plakasında (ince parçalar), X ön kapakta bir silindirin ucunda. (X ile Z'nin yeri 24.12.2026'da düzeltildi; önceki sürümde ters yazılmıştı.) Rulman yatağına yakın sert noktalara taşınması düşünülüyor.
 - **5 kHz üstü katlanma.** Anti-alias filtresi tek kutuplu (~2,8 kHz). Arızalı motorda ve inverter anahtarlamasında 5 kHz üstündeki içerik katlanıyor olabilir.
 - **Motor kalkışında bir kez tam güç kaybı (POR).** Motor inverterle sürülüyor. Kart motordan ayrı masaya alınıp powerbank'ten beslenince tekrarlanmadı.
 - **Kapı açıkken SD yazma süresi ölçülmedi.** Testlerde blok kaybı olmadı.
@@ -63,10 +63,11 @@ Piezo X/Y/Z → yük yükselteci → ADC1 (PA3, PA1, PA2) → DMA ping-pong tamp
 
 ## Sıradaki adımlar
 
-1. Y bağlantısının kalıcı onarımı
-2. Eksantrik ve sağlam motorun üç eksende yeniden kaydı (mümkünse dört motor aynı gün)
-3. Sağlam referansını birden çok oturumdan kurmak (aynı motor, farklı gün, sensörler yeniden takılı); 26.11 kayıtlarıyla günler arası test
-4. MCP6004'e geçiş, daha iyi sensör yerleri
+1. Spektrogram grafikleri; 18× ve 36× işaretlerinin her yükte ve iki turda kontrolü
+2. Kural ve makine öğrenmesiyle son teşhis sonuçları (X ve Z dört motorda, Y geçerli olduğu yerde)
+3. Bitirme tezi
+
+Proje sonrasına kalanlar: Y bağlantısının kalıcı onarımı, birden çok günde alınmış sağlam referansı, MCP6004'e geçiş, daha iyi sensör yerleri.
 
 ## Firmware'i kullanma
 
